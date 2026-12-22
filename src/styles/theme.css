@@ -1,0 +1,168 @@
+:root {
+  /* Core Swiggy-inspired Orange + Warm Beige palette */
+  --orange: #fc5200;
+  --orange-hover: #e04800;
+  --orange-soft: #fff1e8;
+  --orange-soft-hover: #ffe4d1;
+  --orange-border: #f8c4a4;
+
+  /* Warm beige & soft cream canvas */
+  --page-bg: #efe4d2;
+  --cream: #f8f1e6;
+  --cream-deep: #ede2cf;
+  --beige: #f3e9d9;
+  --beige-strong: #e4d4bc;
+  --surface: #fffdf9;
+  --surface-tint: #fbf5ec;
+
+  /* Dark navy ink hierarchy */
+  --navy: #14213d;
+  --navy-soft: #263554;
+  --ink-secondary: #394661;
+  --ink-muted: #667085;
+
+  /* Borders & normal subtle shadows */
+  --border: #e4d6c2;
+  --border-strong: #d5c2a6;
+  --shadow-sm: 0 1px 2px rgba(20, 33, 61, 0.05), 0 2px 8px rgba(20, 33, 61, 0.04);
+  --shadow-md: 0 4px 14px rgba(20, 33, 61, 0.08);
+  --shadow-lg: 0 10px 28px rgba(20, 33, 61, 0.12);
+  --shadow-orange: 0 4px 12px rgba(252, 82, 0, 0.24);
+
+  /* Semantic states */
+  --veg: #15803d;
+  --veg-bg: #e7f6ec;
+  --veg-border: #b5e4c4;
+  --nonveg: #b91c1c;
+  --nonveg-bg: #feecec;
+  --amber: #a84f08;
+  --amber-bg: #fef3dc;
+  --amber-border: #f5d292;
+  --danger: #b42336;
+  --danger-bg: #fdecef;
+  --danger-border: #f5c2c9;
+
+  /* Radii */
+  --r-xs: 8px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 18px;
+  --r-xl: 22px;
+  --r-pill: 999px;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Layout */
+  --phone-max: 460px;
+  --nav-h: 64px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--page-bg);
+  color: var(--navy);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+button[aria-disabled='true'] {
+  cursor: pointer;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus visibility */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+/* Subtle motion */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sheetUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseDot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
