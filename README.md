@@ -1,37 +1,69 @@
-# Late Night Lab
+<div align="center">
 
-Mobile-first web prototype for **Swiggy Food for Thought 2.0**.
+# 🌙 Late Night Lab
 
-Late Night Lab helps hostel students studying after midnight (e.g., **1:30 AM** before a **9:00 AM** exam) answer three questions fast:
-1. Which outlets are **really accepting orders** right now?
-2. What is the **final Cash on Delivery price** (delivery fee + platform fee + 5% GST)?
-3. Where to **collect food safely** when hostel gates are restricted?
+**Reliable food for students when the campus is awake.**
 
-## Core Screens
-1. **Home (Open Now)** — shows only currently open outlets with ETA, starting price, and filters (`Under ₹150`, `Fastest`, `Veg`). Includes a **Demo Clock** toggle (`11 PM` / `1:30 AM` / `3:30 AM`) so availability shifts dynamically.
-2. **Menu** — categorized menu plus **Exam Survival Packs** (restaurant-approved sample combos) with savings, solo final-price estimate, and clear `Sold out` handling.
-3. **Night Assistant** — strictly grounded chat answering queries like *"What is open now under ₹150?"* using only the live data layer. Never invents outlets or prices.
-4. **Cart** — full bill breakdown (item total, delivery fee, platform fee ₹6, 5% GST, final total), Cash on Delivery only, hard **₹1,000** cart cap, editable user budget guard, and dynamic clock/sold-out re-validation.
-5. **Handoff** — approved campus pickup points sorted by walk distance from your selected hostel block, handover instructions, and **Simulated** time slots.
-6. **Tracking** — 5-step interactive status stepper and a **Simulated** 4-digit Gate OTP.
+![Swiggy](https://img.shields.io/badge/Swiggy-Food_for_Thought_2.0-FC5200?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Prototype-2B3A55?style=for-the-badge)
+![Data](https://img.shields.io/badge/Data-Demo_Only-1E8E5A?style=for-the-badge)
 
-## Single MCP-Ready Data Layer
-All reads and mutations live in [`src/data/dataLayer.ts`](src/data/dataLayer.ts) backed by 6 mock outlets in [`src/data/mockOutlets.ts`](src/data/mockOutlets.ts):
+## ![The Problem](https://img.shields.io/badge/_🔗Link-FC5200?style=for-the-badge)
+</div>
 
-| App function | Future Swiggy Food MCP tool (via backend) |
-| --- | --- |
-| `searchRestaurants(params)` | `restaurants.search` |
-| `getMenu(restaurantId, clock)` | `menu.get` |
-| `updateCart(action, clock)` | `cart.update` |
-| `getCart(clock)` | `cart.get` |
+---
 
-> **Demo labels:** All restaurant data, menus, and prices are **Demo data**. Time slots and Gate OTP are **Simulated**. No login and no real payments.
+## ![The Problem](https://img.shields.io/badge/🍔_THE_PROBLEM-FC5200?style=for-the-badge)
 
-## Demo Flow
-`1:30 AM` → **Ask Night Assistant** → **Pick an Exam Survival Pack** → **Check Final Price (Cart)** → **Choose Gate Handoff** → **Track + Simulated Gate OTP**
+It's **1:30 AM** and the exam is at **9:00 AM**. Late Night Lab is a mobile-first web prototype that helps hostel students answer:
 
-## Run Locally
+1. Which outlets are **accepting orders** right now?
+2. What is the **final Cash on Delivery price**?
+3. Where can I **collect food safely** when the hostel gate is restricted?
+
+## ![Core Screens](https://img.shields.io/badge/📱_CORE_SCREENS-FC5200?style=for-the-badge)
+
+| Screen | What it does |
+|---|---|
+| 🏠 **Home** | Open outlets only, with ETA, starting price and filters (`Under ₹150`, `Fastest`, `Veg`). Demo clock: `11 PM`, `1:30 AM`, `3:30 AM` |
+| 🍱 **Menu** | Categories and **Exam Survival Packs** (sample combos), savings, solo final-price estimate, `Sold out` state |
+| 🤖 **Night Assistant** | Answers from app data only, e.g. *"What is open now under ₹150?"* |
+| 🧾 **Cart** | Item total, delivery fee, ₹6 platform fee, 5% GST, budget guard, ₹1,000 cap, rechecks on clock or stock change |
+| 📍 **Handoff** | Pickup points sorted by walking distance from your hostel block, instructions, *simulated* time slots |
+| 🛵 **Tracking** | 5-step status and a *simulated* 4-digit gate OTP |
+
+## ![Demo Flow](https://img.shields.io/badge/🚀_DEMO_FLOW-FC5200?style=for-the-badge)
+
+```mermaid
+flowchart LR
+    A[1:30 AM] --> B[Ask Assistant] --> C[Pick a Pack] --> D[Check Price] --> E[Choose Handoff] --> F[Track + OTP]
+```
+
+## ![Data Layer](https://img.shields.io/badge/🔌_MCP--READY_DATA_LAYER-FC5200?style=for-the-badge)
+
+All reads and changes go through [`src/data/dataLayer.ts`](src/data/dataLayer.ts), backed by 6 mock outlets in [`src/data/mockOutlets.ts`](src/data/mockOutlets.ts).
+
+| App function | Planned Swiggy Food MCP tool (via backend) |
+|---|---|
+| `searchRestaurants(params)` | `search_restaurants` |
+| `getMenu(restaurantId, clock)` | `get_restaurant_menu`, `search_menu` |
+| `updateCart(action, clock)` | `update_food_cart` |
+| `getCart(clock)` | `get_food_cart` |
+
+## ![Run Locally](https://img.shields.io/badge/⚙️_RUN_LOCALLY-FC5200?style=for-the-badge)
+
 ```bash
 npm install
 npm run dev
+```
+
+## ![Disclaimer](https://img.shields.io/badge/⚠️_DEMO_NOTICE-2B3A55?style=for-the-badge)
+
+> Restaurants, menus, prices and fees are **demo data**. Time slots and gate OTP are **simulated**. There is no live Swiggy connection, login or real payment.
+
+## ![Author](https://img.shields.io/badge/👨‍💻_AUTHOR-FC5200?style=for-the-badge)
+
+**Food for Thought 2.0 Challenge** 
+```bash
+Made by Himesh Thakur & Harsh Mahamalla  ❤️
 ```
